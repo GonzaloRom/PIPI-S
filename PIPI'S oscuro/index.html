@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIPI'S Indumentaria</title>
+  <link rel="stylesheet" href="/PIPI'S oscuro/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== CURSOR CUSTOM ===================== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ===================== LOADER ===================== -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">PIPI'S</div>
+    <div class="loader-line"><span></span></div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <nav class="nav-left">
+        <a href="#" data-page="home" class="nav-link active">Inicio</a>
+        <a href="#" data-page="catalog" class="nav-link">Colección</a>
+        <a href="#" data-page="size-guide" class="nav-link">Talles</a>
+        <a href="#" data-page="contact" class="nav-link">Contacto</a>
+      </nav>
+
+    <a href="#" class="logo" data-page="home">
+  PIPI'S <span class="logo-italic">Indumentaria</span>
+</a>
+
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Cambiar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+        <button class="cart-btn" id="cart-btn" aria-label="Carrito">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="menu-btn" id="menu-btn" aria-label="Menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MOBILE MENU ===================== -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="#" data-page="home" class="mobile-nav-link">Inicio</a>
+      <a href="#" data-page="catalog" class="mobile-nav-link">Colección</a>
+      <a href="#" data-page="size-guide" class="mobile-nav-link">Guía de Talles</a>
+      <a href="#" data-page="contact" class="mobile-nav-link">Contacto</a>
+      <div class="mobile-menu-social">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGES WRAPPER ===================== -->
+  <main class="pages-wrapper" id="pages-wrapper">
+
+    <!-- ========== PAGE: HOME ========== -->
+    <section class="page active" id="page-home">
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-bg">
+          <div class="hero-img hero-img-1"></div>
+          <div class="hero-img hero-img-2"></div>
+        </div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">Nueva Colección · Otoño 2026</p>
+          <h1 class="hero-title">
+            <span>Elegancia</span>
+            <em>que se siente</em>
+          </h1>
+          <p class="hero-subtitle">Prendas de autor para mujeres que no siguen tendencias.<br>Las crean.</p>
+          <a href="#" class="btn-primary" data-page="catalog">Descubrir la Colección</a>
+        </div>
+        <div class="hero-scroll-hint">
+          <span>Scroll</span>
+          <div class="scroll-line"><span></span></div>
+        </div>
+      </div>
+
+      <!-- NUEVA COLECCIÓN -->
+      <section class="section-featured">
+        <div class="section-header">
+          <p class="section-eyebrow">Recién llegado</p>
+          <h2 class="section-title">Nueva Colección</h2>
+        </div>
+        <div class="featured-grid" id="featured-grid">
+          <!-- JS renderiza productos -->
+        </div>
+        <div class="section-cta">
+          <a href="#" class="btn-secondary" data-page="catalog">Ver toda la colección →</a>
+        </div>
+      </section>
+
+      <!-- BANNER CENTRAL -->
+      <div class="banner-strip">
+        <div class="banner-content">
+          <p class="banner-eyebrow">Confeccionado a medida</p>
+          <h2 class="banner-title">Cada prenda,<br><em>una historia de cuidado</em></h2>
+          <p class="banner-text">Materiales seleccionados. Terminaciones impecables.<br>Diseño que trasciende las estaciones.</p>
+          <a href="#" class="btn-light" data-page="catalog">Explorar</a>
+        </div>
+      </div>
+
+      <!-- MÁS VENDIDOS -->
+      <section class="section-featured">
+        <div class="section-header">
+          <p class="section-eyebrow">Los favoritos</p>
+          <h2 class="section-title">Más Vendidos</h2>
+        </div>
+        <div class="bestseller-grid" id="bestseller-grid">
+          <!-- JS renderiza productos -->
+        </div>
+      </section>
+
+      <!-- VALORES DE MARCA -->
+      <section class="brand-values">
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <h3>Envíos a todo el país</h3>
+          <p>Entrega segura en 3 a 5 días hábiles</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <h3>Cambios sin costo</h3>
+          <p>30 días para cambiar tu talle</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <h3>Confección artesanal</h3>
+          <p>Prendas producidas en Argentina</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <h3>Atención personalizada</h3>
+          <p>Te acompañamos en cada compra</p>
+        </div>
+      </section>
+
+      <!-- INSTAGRAM STRIP -->
+      <section class="instagram-strip">
+        <div class="section-header">
+          <p class="section-eyebrow">@maisonora</p>
+          <h2 class="section-title">Seguinos en Instagram</h2>
+        </div>
+        <div class="insta-grid">
+          <div class="insta-item ig-1"><div class="insta-overlay"><span>Ver</span></div></div>
+          <div class="insta-item ig-2"><div class="insta-overlay"><span>Ver</span></div></div>
+          <div class="insta-item ig-3"><div class="insta-overlay"><span>Ver</span></div></div>
+          <div class="insta-item ig-4"><div class="insta-overlay"><span>Ver</span></div></div>
+          <div class="insta-item ig-5"><div class="insta-overlay"><span>Ver</span></div></div>
+        </div>
+      </section>
+
+    </section><!-- /page-home -->
+
+    <!-- ========== PAGE: CATALOG ========== -->
+    <section class="page" id="page-catalog">
+      <div class="catalog-layout">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside class="filters-sidebar" id="filters-sidebar">
+          <div class="filter-toggle" id="filter-toggle">
+            <span>Filtros</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filters-content" id="filters-content">
+            <div class="filter-group">
+              <h4 class="filter-label">Categoría</h4>
+              <label class="filter-option"><input type="checkbox" value="vestidos" class="filter-cat"> <span>Vestidos</span></label>
+              <label class="filter-option"><input type="checkbox" value="blazers" class="filter-cat"> <span>Blazers</span></label>
+              <label class="filter-option"><input type="checkbox" value="pantalones" class="filter-cat"> <span>Pantalones</span></label>
+              <label class="filter-option"><input type="checkbox" value="faldas" class="filter-cat"> <span>Faldas</span></label>
+              <label class="filter-option"><input type="checkbox" value="tops" class="filter-cat"> <span>Tops</span></label>
+            </div>
+            <div class="filter-group">
+              <h4 class="filter-label">Talle</h4>
+              <div class="size-filter-grid">
+                <button class="size-chip" data-size="XS">XS</button>
+                <button class="size-chip" data-size="S">S</button>
+                <button class="size-chip" data-size="M">M</button>
+                <button class="size-chip" data-size="L">L</button>
+                <button class="size-chip" data-size="XL">XL</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h4 class="filter-label">Precio</h4>
+              <label class="filter-option"><input type="radio" name="price" value="all" class="filter-price" checked> <span>Todos</span></label>
+              <label class="filter-option"><input type="radio" name="price" value="low" class="filter-price"> <span>Hasta $50.000</span></label>
+              <label class="filter-option"><input type="radio" name="price" value="mid" class="filter-price"> <span>$50.000 – $80.000</span></label>
+              <label class="filter-option"><input type="radio" name="price" value="high" class="filter-price"> <span>Más de $80.000</span></label>
+            </div>
+            <button class="btn-reset-filters" id="reset-filters">Limpiar filtros</button>
+          </div>
+        </aside>
+
+        <!-- PRODUCT GRID -->
+        <div class="catalog-main">
+          <div class="catalog-header">
+            <h1 class="catalog-title">Colección Otoño 2025</h1>
+            <p class="catalog-count" id="catalog-count">12 prendas</p>
+          </div>
+          <div class="products-grid" id="products-grid">
+            <!-- JS renderiza -->
+          </div>
+        </div>
+      </div>
+    </section><!-- /page-catalog -->
+
+    <!-- ========== PAGE: PRODUCT DETAIL ========== -->
+    <section class="page" id="page-product">
+      <div class="product-layout">
+        <!-- Gallery -->
+        <div class="product-gallery">
+          <div class="gallery-main">
+            <img src="" alt="" id="gallery-main-img" />
+          </div>
+          <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        </div>
+        <!-- Info -->
+        <div class="product-info">
+          <p class="product-category" id="product-category"></p>
+          <h1 class="product-name" id="product-name"></h1>
+          <p class="product-price" id="product-price"></p>
+          <p class="product-description" id="product-description"></p>
+
+          <div class="size-selector">
+            <div class="size-selector-header">
+              <span class="size-label">Talle</span>
+              <a href="#" class="size-guide-link" data-page="size-guide">Guía de talles</a>
+            </div>
+            <div class="size-options" id="size-options"></div>
+          </div>
+
+          <button class="btn-add-cart" id="add-to-cart">Agregar al carrito</button>
+
+          <div class="product-trust">
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>Envío gratis en compras mayores a $60.000</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              <span>Cambios sin costo por 30 días</span>
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Pago seguro garantizado</span>
+            </div>
+            <div class="trust-item stock-indicator">
+              <span class="stock-dot"></span>
+              <span id="stock-label">Últimas unidades disponibles</span>
+            </div>
+          </div>
+
+          <div class="product-accordion">
+            <div class="accordion-item">
+              <button class="accordion-btn">Composición y cuidados <span>+</span></button>
+              <div class="accordion-content">
+                <p id="product-care"></p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-btn">Envíos y entregas <span>+</span></button>
+              <div class="accordion-content">
+                <p>Despachamos en 24-48 hs hábiles. Entrega estimada en 3 a 5 días hábiles a todo el país. Envío gratis en compras superiores a $60.000.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /page-product -->
+
+    <!-- ========== PAGE: CART ========== -->
+    <section class="page" id="page-cart">
+      <div class="cart-layout">
+        <div class="cart-header">
+          <h1>Tu Carrito</h1>
+          <a href="#" class="back-link" data-page="catalog">← Seguir comprando</a>
+        </div>
+        <div class="cart-body">
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-summary">
+            <div class="summary-box">
+              <h3>Resumen de compra</h3>
+              <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0</span></div>
+              <div class="summary-row"><span>Envío</span><span id="summary-shipping">Calcular al checkout</span></div>
+              <div class="summary-divider"></div>
+              <div class="summary-row total"><span>Total</span><span id="summary-total">$0</span></div>
+              <button class="btn-primary full-width" id="go-checkout">Finalizar compra</button>
+              <div class="payment-methods">
+                <span>Aceptamos:</span>
+                <div class="pm-icons">
+                  <span class="pm-badge">Mercado Pago</span>
+                  <span class="pm-badge">Transferencia</span>
+                  <span class="pm-badge">Tarjetas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /page-cart -->
+
+    <!-- ========== PAGE: CHECKOUT ========== -->
+    <section class="page" id="page-checkout">
+      <div class="checkout-layout">
+        <div class="checkout-form-col">
+          <h1 class="checkout-title">Finalizar compra</h1>
+
+          <div class="checkout-step">
+            <h3 class="step-title">01 — Datos personales</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Nombre</label>
+                <input type="text" id="ch-nombre" placeholder="Tu nombre" />
+              </div>
+              <div class="form-field">
+                <label>Apellido</label>
+                <input type="text" id="ch-apellido" placeholder="Tu apellido" />
+              </div>
+              <div class="form-field full">
+                <label>Email</label>
+                <input type="email" id="ch-email" placeholder="tu@email.com" />
+              </div>
+              <div class="form-field full">
+                <label>Teléfono</label>
+                <input type="tel" id="ch-telefono" placeholder="+54 9 261 000-0000" />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-step">
+            <h3 class="step-title">02 — Dirección de entrega</h3>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label>Calle y número</label>
+                <input type="text" id="ch-calle" placeholder="Av. Rivadavia 1234" />
+              </div>
+              <div class="form-field">
+                <label>Ciudad</label>
+                <input type="text" id="ch-ciudad" placeholder="Mendoza" />
+              </div>
+              <div class="form-field">
+                <label>Provincia</label>
+                <input type="text" id="ch-provincia" placeholder="Mendoza" />
+              </div>
+              <div class="form-field full">
+                <label>Código postal</label>
+                <input type="text" id="ch-cp" placeholder="5500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-step">
+            <h3 class="step-title">03 — Método de pago</h3>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="mp" checked />
+                <div class="payment-card">
+                  <strong>Mercado Pago</strong>
+                  <span>Tarjetas de crédito, débito y más</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="transfer" />
+                <div class="payment-card">
+                  <strong>Transferencia bancaria</strong>
+                  <span>10% de descuento al pagar con transferencia</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn-primary full-width" id="confirm-order">Confirmar pedido</button>
+        </div>
+
+        <div class="checkout-summary-col">
+          <h3>Tu pedido</h3>
+          <div id="checkout-items"></div>
+          <div class="checkout-totals">
+            <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">$0</span></div>
+            <div class="summary-row"><span>Envío</span><span>$2.500</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total"><span>Total</span><span id="checkout-total">$0</span></div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /page-checkout -->
+
+    <!-- ========== PAGE: ORDER SUCCESS ========== -->
+    <section class="page" id="page-success">
+      <div class="success-layout">
+        <div class="success-icon">✦</div>
+        <h1>¡Gracias por tu compra!</h1>
+        <p>Tu pedido fue recibido con éxito. En breve recibirás un email con los detalles.</p>
+        <p class="success-order-num">Nro. de orden: <strong id="order-number"></strong></p>
+        <a href="#" class="btn-primary" data-page="home">Volver al inicio</a>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: SIZE GUIDE ========== -->
+    <section class="page" id="page-size-guide">
+      <div class="size-guide-layout">
+        <div class="page-hero-mini">
+          <p class="section-eyebrow">Encontrá tu talle ideal</p>
+          <h1>Guía de Talles</h1>
+          <p>Tomá tus medidas con una cinta métrica y comparalas con nuestra tabla.</p>
+        </div>
+
+        <div class="measure-guide">
+          <h3>¿Cómo tomarme las medidas?</h3>
+          <div class="measure-steps">
+            <div class="measure-step">
+              <span class="step-num">01</span>
+              <div>
+                <strong>Busto</strong>
+                <p>Rodea el pecho por la parte más ancha, manteniendo la cinta paralela al suelo.</p>
+              </div>
+            </div>
+            <div class="measure-step">
+              <span class="step-num">02</span>
+              <div>
+                <strong>Cintura</strong>
+                <p>Medí la parte más estrecha del torso, generalmente unos centímetros sobre el ombligo.</p>
+              </div>
+            </div>
+            <div class="measure-step">
+              <span class="step-num">03</span>
+              <div>
+                <strong>Cadera</strong>
+                <p>Rodea la parte más ancha de las caderas, por lo general 20 cm debajo de la cintura.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="size-table-wrapper">
+          <h3>Tabla de talles</h3>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Talle</th>
+                <th>Busto (cm)</th>
+                <th>Cintura (cm)</th>
+                <th>Cadera (cm)</th>
+                <th>Talle Arg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>XS</td><td>78 – 82</td><td>60 – 64</td><td>86 – 90</td><td>36 – 38</td></tr>
+              <tr><td>S</td><td>83 – 87</td><td>65 – 69</td><td>91 – 95</td><td>40 – 42</td></tr>
+              <tr><td>M</td><td>88 – 93</td><td>70 – 74</td><td>96 – 100</td><td>44 – 46</td></tr>
+              <tr><td>L</td><td>94 – 99</td><td>75 – 80</td><td>101 – 106</td><td>48 – 50</td></tr>
+              <tr><td>XL</td><td>100 – 106</td><td>81 – 87</td><td>107 – 113</td><td>52 – 54</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="size-note">
+          <strong>Nota:</strong> Nuestras prendas tienen una caída holgada y suave. Si estás entre dos talles, te recomendamos el mayor para una silueta más relajada o el menor para un ajuste más entallado.
+        </div>
+      </div>
+    </section><!-- /page-size-guide -->
+
+    <!-- ========== PAGE: CONTACT ========== -->
+    <section class="page" id="page-contact">
+      <div class="contact-layout">
+        <div class="contact-info-col">
+          <p class="section-eyebrow">Estamos para vos</p>
+          <h1>Contacto</h1>
+          <p class="contact-intro">¿Tenés dudas sobre tu talle, tu pedido o nuestras prendas? Escribinos y te respondemos a la brevedad.</p>
+          <div class="contact-channels">
+            <a href="https://wa.me/5492610000000" target="_blank" class="channel-card">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </div>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>+54 9 261 000-0000</span>
+              </div>
+            </a>
+            <a href="https://instagram.com/maisonora" target="_blank" class="channel-card">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <div>
+                <strong>Instagram</strong>
+                <span>@maisonora</span>
+              </div>
+            </a>
+            <div class="channel-card no-link">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Email</strong>
+                <span>hola@maisonora.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-col">
+          <div class="contact-form">
+            <div class="form-field">
+              <label>Tu nombre</label>
+              <input type="text" placeholder="María" />
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" placeholder="tu@email.com" />
+            </div>
+            <div class="form-field">
+              <label>Mensaje</label>
+              <textarea placeholder="Contanos en qué podemos ayudarte..." rows="5"></textarea>
+            </div>
+            <button class="btn-primary">Enviar mensaje</button>
+          </div>
+        </div>
+      </div>
+    </section><!-- /page-contact -->
+
+  </main><!-- /pages-wrapper -->
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+           PIPI'S <span class="logo-italic">Indumentaria</span>
+        </div>
+        <p>Diseño de autor para mujeres<br>que definen su propio estilo.</p>
+        <div class="footer-social">
+          <a href="#">Instagram</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Tienda</h4>
+          <a href="#" data-page="catalog">Nueva Colección</a>
+          <a href="#" data-page="catalog">Vestidos</a>
+          <a href="#" data-page="catalog">Blazers</a>
+          <a href="#" data-page="catalog">Pantalones</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ayuda</h4>
+          <a href="#" data-page="size-guide">Guía de talles</a>
+          <a href="#" data-page="contact">Contacto</a>
+          <a href="#">Envíos y cambios</a>
+          <a href="#">Preguntas frecuentes</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Maison Ōra. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR ===================== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h3>Carrito</h3>
+      <button class="cart-close" id="cart-close">×</button>
+    </div>
+    <div class="cart-sidebar-items" id="cart-sidebar-items">
+      <p class="cart-empty">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-sidebar-total">
+        <span>Total</span>
+        <span id="cart-sidebar-total">$0</span>
+      </div>
+      <button class="btn-primary full-width" id="sidebar-checkout">Ir al carrito</button>
+    </div>
+  </div>
+
+  <!-- ===================== WHATSAPP FLOATING ===================== -->
+  <a href="https://wa.me/5492610000000" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/PIPI'S oscuro/app.js"></script>
+</body>
+</html>
